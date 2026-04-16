@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROWW With KavLaksh</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js and financial chart plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <h1>GROWW with KavLaksh</h1>
+                <p>AI-Powered Financial Analytics & Portfolio Optimization</p>
+            </div>
+            <div class="header-controls">
+                <div class="market-status">
+                    <span class="status-indicator live"></span>
+                    <span>Live Market Data</span>
+                </div>
+                <button id="mlflow-btn" class="mlflow-btn">
+                    <span>Model Dashboard</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Sidebar - Market Movers & Portfolio -->
+            <div class="sidebar">
+                <div class="movers-card">
+                    <h3>Market Movers</h3>
+                    <div class="movers-tabs">
+                        <button class="mover-tab active" data-tab="gainers">Gainers</button>
+                        <button class="mover-tab" data-tab="losers">Losers</button>
+                        <button class="mover-tab" data-tab="actives">Active</button>
+                    </div>
+                    <div class="movers-container">
+                        <div id="gainers" class="movers-list active">
+                            <!-- Gainers will be populated here -->
+                        </div>
+                        <div id="losers" class="movers-list">
+                            <!-- Losers will be populated here -->
+                        </div>
+                        <div id="actives" class="movers-list">
+                            <!-- Active will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Portfolio Optimization Card -->
+                <div class="portfolio-card">
+                    <h3>Portfolio Optimizer</h3>
+                    <div class="portfolio-controls">
+                        <input type="text" id="portfolio-tickers" placeholder="Enter tickers (e.g., AAPL, MSFT, GOOGL)">
+                        <select id="optimization-type">
+                            <option value="sharpe">Maximize Sharpe Ratio</option>
+                            <option value="min_volatility">Minimize Volatility</option>
+                        </select>
+                        <button id="optimize-btn" class="optimize-btn">
+                            <span>Optimize Portfolio</span>
+                            <div class="btn-loader"></div>
+                        </button>
+                    </div>
+                    <div id="portfolio-results" class="portfolio-results">
+                        <!-- Portfolio results will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Search Section -->
+                <div class="search-section">
+                    <div class="search-card">
+                        <h3>Advanced Stock Analysis</h3>
+                        <div class="search-controls">
+                            <input type="text" id="ticker-input" placeholder="Enter ticker (e.g., TSLA, MSFT, GOOGL)">
+                            <div class="date-controls">
+                                <div class="date-group">
+                                    <label>From</label>
+                                    <input type="date" id="start-date">
+                                </div>
+                                <div class="date-group">
+                                    <label>To</label>
+                                    <input type="date" id="end-date">
+                                </div>
+                            </div>
+                            <button id="predict-btn" class="analyze-btn">
+                                <span>Analyze Stock</span>
+                                <div class="btn-loader"></div>
+                            </button>
+                            <button id="advanced-predict-btn" class="analyze-btn advanced">
+                                <span>Advanced Analysis</span>
+                                <div class="btn-loader"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Results Container - ADD THIS -->
+                <div id="results-container" class="results-section"></div>
+
+                <!-- Model Performance Section -->
+                <!-- <div class="model-performance-section">
+    <div class="card model-performance-card">
+        <div class="model-header">
+            <h3>🤖 AI Model Performance</h3>
+            <button id="refresh-models" class="refresh-btn">
+                <span>🔄 Refresh</span>
+                <div class="btn-loader"></div>
+            </button>
+        </div>
+        <div id="model-metrics" class="model-metrics">
+            <div class="metric-item">
+                <span class="metric-label">Best Model</span>
+                <span class="metric-value">Loading...</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Test MAE</span>
+                <span class="metric-value">-</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Train MAE</span>
+                <span class="metric-value">-</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Training Status</span>
+                <span class="metric-value">-</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Active Runs</span>
+                <span class="metric-value">-</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Last Trained</span>
+                <span class="metric-value">-</span>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+                <!-- MLflow Modal -->
+                <div id="mlflow-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>MLflow Model Dashboard</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div id="mlflow-content">
+                                <p>Loading model performance data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script src="script.js"></script>
+</body>
+
+</html>
