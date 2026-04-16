@@ -79,6 +79,20 @@ stock_chatbot/
 - Ask for predictions, technical analysis, or recent news.
 - Use the dashboard to view market movers and sentiment summaries.
 
+## ⚙️ How it Works (System Workflow)
+
+The application follows a modern decoupled architecture:
+
+1.  **Frontend (UI)**: Built with vanilla JS and CSS, it sends AJAX requests to the Flask API. It handles real-time charting and dynamic chatbot interactions.
+2.  **API Layer (Flask)**: Acts as the orchestrator. When a user queries a ticker:
+    -   It fetches historical data via `yfinance`.
+    -   Processes data through technical analysis libraries (`pandas-ta`).
+    -   Calls the **NLP Engine** to scrape and analyze sentiment from news.
+3.  **Intelligence Engine**:
+    -   **Predictive Modeling**: Uses ensemble logic. It primarily relies on **LSTM** for price trends but uses **Transformers** and **Bayesian** models to cross-validate and provide uncertainty scores.
+    -   **Sentiment Analysis**: Uses a specialized NLP pipeline (spaCy + VADER/Custom) to score news headlines and articles.
+4.  **Portfolio Optimization**: Uses mathematical models to calculate optimal asset weightings based on user inputs.
+
 ## 📄 License
 This project is for educational purposes. See the license file for details.
 
